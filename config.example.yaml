@@ -1,0 +1,37 @@
+# 将配置保存在 /etc/convert-sub/config.yaml，权限为 600。
+# 这是示例域名，不能直接发布。域名不带 https://，也不含订阅路径。
+site: subscriptions.example.invalid
+sing_box: /usr/local/bin/sing-box
+mihomo: /usr/local/bin/mihomo
+
+# 方式一：复用本机 SubConverter。删除下方注释，并改为自己的本地地址和节点数。
+# legacy:
+#   source_dir: /var/www/s
+#   source_url: "http://127.0.0.1:8088/s/"
+#   converter_port: 25500
+#   expected_count: 4
+
+# 方式二：直接录入客户端参数，也可以和方式一叠加。只用旧源时保持空列表。
+nodes: []
+# 将上面的 nodes: [] 换成以下结构，按需保留节点：
+# nodes:
+#   - name: 线路一
+#     type: hysteria2
+#     server: 192.0.2.10
+#     port: 443
+#     sni: edge.example.invalid
+#     password: "CHANGE_ME"
+#   - name: 线路二
+#     type: vless
+#     server: 192.0.2.10
+#     port: 443
+#     sni: edge.example.invalid
+#     uuid: "CHANGE_ME"
+#     public_key: "CHANGE_ME"
+#     short_id: "CHANGE_ME"
+
+# 仅当同一个服务已可通过 IPv6 访问时启用。按 type + from 唯一定位原节点。
+ipv6_variants: []
+# ipv6_variants:
+#   - {name: "IPv6 · VLESS", type: vless, from: "192.0.2.10", address: "2001:db8::10"}
+#   - {name: "IPv6 · Hy2", type: hysteria2, from: "192.0.2.10", address: "2001:db8::10"}

@@ -1,0 +1,17 @@
+# 只在回环地址提供两种订阅。不要与已使用同一端口的站点重复导入。
+http://:18088 {
+	bind 127.0.0.1
+	root * /var/lib/convert-sub/current/www
+	header Cache-Control "private, no-store"
+	header Referrer-Policy "no-referrer"
+	@profiles {
+		method GET HEAD
+		path_regexp profile ^/[A-Za-z0-9_-]{43}/(clash[.]yaml|sing-box[.]json)$
+	}
+	handle @profiles {
+		file_server
+	}
+	handle {
+		respond 404
+	}
+}
